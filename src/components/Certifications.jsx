@@ -1,14 +1,16 @@
 import { motion } from 'framer-motion'
-import { certifications, certificationsProfileUrl } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Certifications() {
+  const { content, t } = useLang()
+  const { certifications, certificationsProfileUrl } = content
   return (
     <section className="container-page mt-20 border-t border-ink-100 pt-16">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="eyebrow">Certificações</p>
+          <p className="eyebrow">{t.certs.eyebrow}</p>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-            Formação contínua
+            {t.certs.title}
           </h2>
         </div>
 
@@ -18,7 +20,7 @@ export default function Certifications() {
           rel="noreferrer"
           className="text-sm text-orange-600 transition-colors hover:text-orange-700"
         >
-          ver todas no LinkedIn →
+          {t.certs.seeAll}
         </a>
       </div>
 
@@ -60,7 +62,7 @@ export default function Certifications() {
 
             <div className="mt-auto flex items-center justify-between gap-3 pt-6">
               <span className="inline-flex items-center gap-2 text-sm font-medium text-orange-600">
-                Ver credencial
+                {t.certs.view}
                 <span className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>

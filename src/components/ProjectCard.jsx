@@ -1,9 +1,11 @@
 import { forwardRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 /** Capa do projeto em uma "janela" de navegador. Sem imagem, mostra um fundo gerado. */
 export function ProjectCover({ project, className = '' }) {
+  const { t } = useLang()
   const [erro, setErro] = useState(false)
   const src = project.cover || project.gallery?.[0]?.src
   const semImagem = !src || erro
@@ -38,7 +40,7 @@ export function ProjectCover({ project, className = '' }) {
         ) : (
           <img
             src={src}
-            alt={`Tela do projeto ${project.title}`}
+            alt={t.cover.alt(project.title)}
             loading="lazy"
             onError={() => setErro(true)}
             className="h-full w-full object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.06]"

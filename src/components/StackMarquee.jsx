@@ -1,15 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { stackGroups } from '../data/content.js'
-
-// Todas as tecnologias, achatadas a partir dos grupos
-const todas = stackGroups.flatMap((g) =>
-  g.items.map((nome) => ({ nome, grupo: g.id, cor: g.cor }))
-)
-
-// Divide em duas faixas que correm em sentidos opostos
-const metade = Math.ceil(todas.length / 2)
-const faixas = [todas.slice(0, metade), todas.slice(metade)]
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Pill({ tech, ativo, apagado }) {
   return (
@@ -33,7 +24,16 @@ function Pill({ tech, ativo, apagado }) {
 }
 
 export default function StackMarquee() {
+  const { content, t } = useLang()
+  const { stackGroups } = content
   const [filtro, setFiltro] = useState(null)
+
+  // Todas as tecnologias, achatadas a partir dos grupos
+  const todas = stackGroups.flatMap((g) => g.items.map((nome) => ({ nome, grupo: g.id })))
+
+  // Divide em duas faixas que correm em sentidos opostos
+  const metade = Math.ceil(todas.length / 2)
+  const faixas = [todas.slice(0, metade), todas.slice(metade)]
 
   return (
     <div className="space-y-7">
@@ -48,7 +48,7 @@ export default function StackMarquee() {
               : 'text-ink-500 hover:bg-white hover:text-ink-900'
           }`}
         >
-          tudo
+          {t.stack.all}
         </button>
 
         {stackGroups.map((g) => (

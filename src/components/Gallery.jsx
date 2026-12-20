@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Placeholder({ caption, src }) {
   return (
@@ -51,6 +52,7 @@ function Shot({ item, onOpen }) {
 }
 
 export default function Gallery({ items }) {
+  const { t } = useLang()
   const [aberto, setAberto] = useState(null)
 
   useEffect(() => {
@@ -85,7 +87,7 @@ export default function Gallery({ items }) {
           >
             <button
               type="button"
-              aria-label="Fechar"
+              aria-label={t.gallery.close}
               className="absolute right-6 top-6 grid h-10 w-10 place-items-center rounded-full border border-white/20 text-white transition-colors hover:border-orange-500 hover:text-orange-400"
             >
               ✕

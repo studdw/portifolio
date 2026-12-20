@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition.jsx'
-import Marquee from '../components/Marquee.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import Certifications from '../components/Certifications.jsx'
 import AskMe from '../components/AskMe.jsx'
-import { profile, stack, stats, projects } from '../data/content.js'
-import StackMarquee from '../components/StackMarquee.jsx' 
+import { useLang } from '../i18n/LanguageContext.jsx'
+import StackMarquee from '../components/StackMarquee.jsx'
 
 export default function Home() {
+  const { content, t } = useLang()
+  const { profile, stats, projects } = content
   return (
     <PageTransition>
       {/* HERO + CHAT */}
@@ -31,7 +32,7 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.08 }}
               className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight md:text-6xl xl:text-7xl"
             >
-              Oi, eu sou o <span className="text-orange-500">Lucas</span>.
+              {t.home.greeting} <span className="text-orange-500">Lucas</span>.
               <br />
               {profile.headline}
             </motion.h1>
@@ -55,13 +56,13 @@ export default function Home() {
                 to="/projetos"
                 className="rounded-full bg-orange-500 px-7 py-3.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-orange-600"
               >
-                Ver projetos
+                {t.home.viewProjects}
               </Link>
               <Link
                 to="/experiencia"
                 className="rounded-full border border-ink-100 px-7 py-3.5 text-sm font-medium text-ink-900 transition-colors duration-200 hover:border-orange-500 hover:text-orange-600"
               >
-                Minha experiência
+                {t.home.myExperience}
               </Link>
             </motion.div>
 
@@ -93,9 +94,9 @@ export default function Home() {
 
             <div className="rounded-2xl border border-ink-100 p-5">
               <div className="flex items-center justify-between">
-                <p className="text-sm font-semibold">Projetos recentes</p>
+                <p className="text-sm font-semibold">{t.home.recentProjects}</p>
                 <Link to="/projetos" className="text-xs text-orange-600 hover:text-orange-700">
-                  ver todos →
+                  {t.home.seeAll}
                 </Link>
               </div>
               <div className="mt-4 space-y-3">
@@ -143,13 +144,13 @@ export default function Home() {
       <section className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="eyebrow">Selecionados</p>
+            <p className="eyebrow">{t.home.selected}</p>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              Coisas que eu construí
+              {t.home.builtTitle}
             </h2>
           </div>
           <Link to="/projetos" className="text-sm text-orange-600 hover:text-orange-700">
-            ver todos →
+            {t.home.seeAll}
           </Link>
         </div>
 

@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom'
-import { profile } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Footer() {
+  const { content, t } = useLang()
+  const { profile } = content
   return (
     <footer className="mt-24 border-t border-ink-100 bg-ink-50/60">
       <div className="container-page flex flex-col gap-8 py-14 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="eyebrow">Vamos conversar</p>
+          <p className="eyebrow">{t.footer.talk}</p>
           <a
             href={`mailto:${profile.email}`}
             className="mt-3 block text-2xl font-semibold tracking-tight hover:text-orange-600 md:text-3xl"
@@ -25,7 +27,7 @@ export default function Footer() {
               GitHub
             </a>
             <Link to="/projetos" className="link-underline">
-              Projetos
+              {t.footer.projects}
             </Link>
           </div>
           <p>© {new Date().getFullYear()} {profile.name}</p>

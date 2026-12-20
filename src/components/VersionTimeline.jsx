@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Status({ ativo, label }) {
   return (
@@ -18,6 +19,7 @@ function Status({ ativo, label }) {
 
 /** Evolução do projeto entre versões, com comparativo "antes x depois". */
 export default function VersionTimeline({ versions, changes }) {
+  const { t } = useLang()
   if (!versions || versions.length === 0) return null
   const atual = versions.length - 1
 
@@ -108,10 +110,10 @@ export default function VersionTimeline({ versions, changes }) {
           className="mt-12 overflow-hidden rounded-2xl border border-ink-100"
         >
           <div className="grid grid-cols-[1fr_1fr] bg-ink-50 text-xs font-semibold uppercase tracking-[0.14em] text-ink-500 md:grid-cols-[180px_1fr_40px_1fr]">
-            <span className="hidden px-6 py-4 md:block">O que mudou</span>
-            <span className="px-6 py-4">Antes · {versions[0].version}</span>
+            <span className="hidden px-6 py-4 md:block">{t.versions.whatChanged}</span>
+            <span className="px-6 py-4">{t.versions.before} · {versions[0].version}</span>
             <span className="hidden md:block" />
-            <span className="px-6 py-4 text-orange-600">Agora · {versions[atual].version}</span>
+            <span className="px-6 py-4 text-orange-600">{t.versions.now} · {versions[atual].version}</span>
           </div>
           {changes.map((c) => (
             <div

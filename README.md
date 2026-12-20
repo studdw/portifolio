@@ -29,7 +29,8 @@ src/
 │   └── PageTransition.jsx
 ├── pages/                  Home, About, Projects, ProjectDetail, Experience, NotFound
 ├── hooks/                  useScrollToTop
-├── data/                   content.js  ← todo o conteúdo
+├── data/                   content.en.js (padrão) e content.pt.js ← todo o conteúdo
+├── i18n/                   LanguageContext.jsx e ui.js ← idioma e textos da interface
 └── styles/                 index.css   ← Tailwind + utilitários
 ```
 

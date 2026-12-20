@@ -1,14 +1,35 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
-const links = [
-  { to: '/', label: 'Início' },
-  { to: '/sobre', label: 'Sobre' },
-  { to: '/projetos', label: 'Projetos' },
-  { to: '/experiencia', label: 'Experiência' },
-]
+function LangSwitch({ lang, setLang, label, className = '' }) {
+  return (
+    <div role="group" aria-label={label} className={`inline-flex items-center rounded-full border border-ink-100 p-0.5 text-xs font-semibold ${className}`}>
+      {['en', 'pt'].map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`rounded-full px-3 py-1.5 uppercase tracking-wider transition-colors duration-200 ${
+            lang === l ? 'bg-ink-900 text-white' : 'text-ink-500 hover:text-ink-900'
+          }`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLang()
+  const links = [
+    { to: '/', label: t.nav.home },
+    { to: '/sobre', label: t.nav.about },
+    { to: '/projetos', label: t.nav.projects },
+    { to: '/experiencia', label: t.nav.experience },
+  ]
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -62,9 +83,11 @@ export default function Navbar() {
           ))}
         </ul>
 
+        <LangSwitch lang={lang} setLang={setLang} label={t.switchLabel} className="hidden md:inline-flex" />
+
         <button
           type="button"
-          aria-label="Abrir menu"
+          aria-label={t.nav.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="grid h-10 w-10 place-items-center rounded-lg border border-ink-100 md:hidden"
@@ -87,7 +110,7 @@ export default function Navbar() {
 
       <div
         className={`overflow-hidden border-t border-ink-100 bg-white md:hidden ${
-          open ? 'max-h-72' : 'max-h-0 border-transparent'
+          open ? 'max-h-96' : 'max-h-0 border-transparent'
         } transition-[max-height] duration-300`}
       >
         <ul className="container-page flex flex-col py-4">
@@ -104,6 +127,9 @@ export default function Navbar() {
               </NavLink>
             </li>
           ))}
+          <li className="pt-3">
+            <LangSwitch lang={lang} setLang={setLang} label={t.switchLabel} />
+          </li>
         </ul>
       </div>
     </header>

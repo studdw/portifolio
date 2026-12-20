@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { askMe } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function AskMe() {
+  const { content, t } = useLang()
+  const { askMe } = content
   const [ativa, setAtiva] = useState(null)
   const [digitando, setDigitando] = useState(false)
   const timer = useRef(null)
@@ -29,7 +31,7 @@ export default function AskMe() {
         <div className="relative">
           <img
             src={askMe.avatar}
-            alt="Avatar de Lucas"
+            alt={t.askMe.avatarAlt}
             className="h-11 w-11 rounded-full border border-ink-100 object-cover object-top"
           />
           <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-orange-500" />

@@ -1,10 +1,12 @@
 import { useState } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 /**
  * Bloco de código com abas, rótulo de linguagem, numeração de linhas
- * e botão de copiar. Recebe a lista `blocks` vinda de content.js.
+ * e botão de copiar. Recebe a lista `blocks` vinda dos arquivos de conteúdo.
  */
 export default function CodeBlock({ blocks }) {
+  const { t } = useLang()
   const [ativo, setAtivo] = useState(0)
   const [copiado, setCopiado] = useState(false)
 
@@ -63,7 +65,7 @@ export default function CodeBlock({ blocks }) {
             onClick={copiar}
             className="rounded-md border border-white/15 px-3 py-1.5 font-mono text-xs text-white/70 transition-colors duration-200 hover:border-orange-500 hover:text-orange-400"
           >
-            {copiado ? 'copiado ✓' : 'copiar'}
+            {copiado ? t.code.copied : t.code.copy}
           </button>
         </div>
 

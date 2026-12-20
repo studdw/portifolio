@@ -1,16 +1,18 @@
 import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { experience, skillGroups } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Experience() {
+  const { content, t } = useLang()
+  const { experience, skillGroups } = content
   return (
     <PageTransition>
       <section className="container-page pb-16 pt-14 md:pt-20">
         <SectionHeading
-          eyebrow="Experiência"
-          title="Onde eu coloquei a mão."
-          description="Trajetória profissional, responsabilidades e as competências que sustentam cada entrega."
+          eyebrow={t.experience.eyebrow}
+          title={t.experience.title}
+          description={t.experience.description}
         />
       </section>
 
@@ -57,7 +59,7 @@ export default function Experience() {
       </section>
 
       <section className="container-page mt-20 border-t border-ink-100 pt-14">
-        <p className="eyebrow">Competências</p>
+        <p className="eyebrow">{t.experience.skills}</p>
         <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((g, i) => (
             <motion.div

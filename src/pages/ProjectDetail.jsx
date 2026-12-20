@@ -7,7 +7,7 @@ import ResultStats from '../components/ResultStats.jsx'
 import Timeline from '../components/Timeline.jsx'
 import VersionTimeline from '../components/VersionTimeline.jsx'
 import { ProjectCover } from '../components/ProjectCard.jsx'
-import { getProject, projects } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Bloco({ eyebrow, title, children, className = '' }) {
   return (
@@ -21,6 +21,8 @@ function Bloco({ eyebrow, title, children, className = '' }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams()
+  const { content, t } = useLang()
+  const { getProject, projects } = content
   const project = getProject(slug)
 
   if (!project) return <Navigate to="/projetos" replace />
@@ -36,7 +38,7 @@ export default function ProjectDetail() {
           to="/projetos"
           className="inline-flex items-center gap-2 text-sm text-ink-500 transition-colors hover:text-orange-600"
         >
-          <span>←</span> voltar para projetos
+          <span>←</span> {t.detail.back}
         </Link>
 
         <motion.h1
@@ -50,11 +52,11 @@ export default function ProjectDetail() {
 
         <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-ink-500">
           <span>
-            <span className="text-ink-300">Período · </span>
+            <span className="text-ink-300">{t.detail.period} · </span>
             {project.year}
           </span>
           <span>
-            <span className="text-ink-300">Atuação · </span>
+            <span className="text-ink-300">{t.detail.role} · </span>
             {project.role}
           </span>
         </div>
@@ -83,44 +85,44 @@ export default function ProjectDetail() {
       {/* CONTEXTO */}
       <section className="container-page grid gap-10 border-t border-ink-100 pt-14 md:grid-cols-2">
         <div className="rounded-2xl border border-ink-100 p-8">
-          <p className="eyebrow">O problema</p>
+          <p className="eyebrow">{t.detail.problem}</p>
           <p className="mt-5 text-[15px] leading-[1.8] text-ink-700">{project.problem}</p>
         </div>
         <div className="rounded-2xl bg-orange-500 p-8 text-white">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-100">A solução</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-100">{t.detail.solution}</p>
           <p className="mt-5 text-[15px] leading-[1.8] text-orange-50">{project.solution}</p>
         </div>
       </section>
 
       {/* EVOLUÇÃO ENTRE VERSÕES */}
       {project.versions && (
-        <Bloco eyebrow="Evolução" title="Linha do tempo do projeto">
+        <Bloco eyebrow={t.detail.evolution} title={t.detail.evolutionTitle}>
           <VersionTimeline versions={project.versions} changes={project.changes} />
         </Bloco>
       )}
 
       {/* COMO FOI CONSTRUÍDO */}
-      <Bloco eyebrow="Processo" title="Como foi construído">
+      <Bloco eyebrow={t.detail.process} title={t.detail.processTitle}>
         <Timeline steps={project.process} />
       </Bloco>
 
       {/* CÓDIGO */}
-      <Bloco eyebrow="Código" title="Trechos da implementação">
+      <Bloco eyebrow={t.detail.code} title={t.detail.codeTitle}>
         <CodeBlock blocks={project.code} />
       </Bloco>
 
       {/* GALERIA */}
-      <Bloco eyebrow="Em funcionamento" title="O projeto rodando">
+      <Bloco eyebrow={t.detail.running} title={t.detail.runningTitle}>
         <Gallery items={project.gallery} />
       </Bloco>
 
       {/* RESULTADOS */}
-      <Bloco eyebrow="Resultados" title="O que mudou na prática">
+      <Bloco eyebrow={t.detail.results} title={t.detail.resultsTitle}>
         <ResultStats results={project.results} />
       </Bloco>
 
       {/* STACK */}
-      <Bloco eyebrow="Stack" title="Ferramentas e para quê">
+      <Bloco eyebrow={t.detail.stack} title={t.detail.stackTitle}>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {project.stackDetail.map((s) => (
             <div key={s.name} className="rounded-xl border border-ink-100 p-6">
@@ -134,7 +136,7 @@ export default function ProjectDetail() {
       {/* PRÓXIMO PROJETO */}
       <section className="container-page mt-20 border-t border-ink-100 pt-14">
         <Link to={`/projetos/${proximo.slug}`} className="group block">
-          <p className="eyebrow">Próximo projeto</p>
+          <p className="eyebrow">{t.detail.next}</p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-3xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-orange-600 md:text-5xl">
               {proximo.title}

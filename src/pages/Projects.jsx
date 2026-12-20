@@ -3,22 +3,25 @@ import { LayoutGroup, motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import { projects } from '../data/content.js'
-
-const TODOS = 'Todos'
-const categorias = [TODOS, ...new Set(projects.map((p) => p.category).filter(Boolean))]
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function Projects() {
-  const [filtro, setFiltro] = useState(TODOS)
+  const { content, t } = useLang()
+  const { projects } = content
+  const TODOS = t.projects.all
+  const categorias = [TODOS, ...new Set(projects.map((p) => p.category).filter(Boolean))]
+  const [filtroSel, setFiltro] = useState(TODOS)
+  // se o idioma mudar, o filtro ativo deixa de existir: volta para "todos"
+  const filtro = categorias.includes(filtroSel) ? filtroSel : TODOS
   const visiveis = filtro === TODOS ? projects : projects.filter((p) => p.category === filtro)
 
   return (
     <PageTransition>
       <section className="container-page pb-12 pt-14 md:pt-20">
         <SectionHeading
-          eyebrow="Projetos"
-          title="Do dado bruto ao que roda sozinho."
-          description="Uma seleção de projetos de dados, IA, automação e desenvolvimento. Clique em qualquer um para ver o processo, os trechos de código, as telas e os resultados."
+          eyebrow={t.projects.eyebrow}
+          title={t.projects.title}
+          description={t.projects.description}
         />
       </section>
 

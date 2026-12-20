@@ -1,13 +1,15 @@
 import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition.jsx'
 import SectionHeading from '../components/SectionHeading.jsx'
-import { about, profile } from '../data/content.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 export default function About() {
+  const { content, t } = useLang()
+  const { about, profile } = content
   return (
     <PageTransition>
       <section className="container-page pb-16 pt-14 md:pt-20">
-        <SectionHeading eyebrow="Sobre" title={about.lead} />
+        <SectionHeading eyebrow={t.about.eyebrow} title={about.lead} />
       </section>
 
       <section className="container-page grid gap-14 border-t border-ink-100 pt-14 md:grid-cols-[1.4fr_1fr]">
@@ -28,7 +30,7 @@ export default function About() {
 
         <aside className="space-y-8">
           <div className="rounded-2xl border border-ink-100 p-7">
-            <p className="eyebrow">Formação</p>
+            <p className="eyebrow">{t.about.education}</p>
             <ul className="mt-6 space-y-6">
               {about.education.map((e) => (
                 <li key={e.title} className="border-l-2 border-orange-500 pl-4">
@@ -41,23 +43,23 @@ export default function About() {
           </div>
 
           <div className="rounded-2xl bg-orange-500 p-7 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-100">Onde estou</p>
-            <p className="mt-4 text-lg font-medium leading-snug">Libbs Farmacêutica</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-orange-100">{t.about.whereIAm}</p>
+            <p className="mt-4 text-lg font-medium leading-snug">{t.about.company}</p>
             <p className="mt-1 text-sm text-orange-50">
-              Diretoria de Inovação e Desenvolvimento do Negócio
+              {t.about.directorate}
             </p>
             <a
               href={`mailto:${profile.email}`}
               className="mt-6 inline-block rounded-full bg-white px-5 py-2.5 text-sm font-medium text-orange-600"
             >
-              Falar comigo
+              {t.about.contact}
             </a>
           </div>
         </aside>
       </section>
 
       <section className="container-page mt-20 border-t border-ink-100 pt-14">
-        <p className="eyebrow">Como eu trabalho</p>
+        <p className="eyebrow">{t.about.howIWork}</p>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {about.values.map((v, i) => (
             <motion.div
